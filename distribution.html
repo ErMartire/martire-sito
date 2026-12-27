@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuzione Geografica - Cognome Martire</title>
+  <meta name="description" content="Presenza e concentrazione demografica del cognome Martire in Italia, Argentina, Stati Uniti, Brasile, Canada, Svizzera, Francia e Australia.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="stemma-800-600-jpg.jpg" alt="Martire Logo">
+        <span class="brand-title">MARTIRE</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="etymology.html" class="nav-link" data-i18n="nav_etymology">Etimologia</a></li>
+        <li><a href="history-pedace.html" class="nav-link" data-i18n="nav_history">Pedace & Storia</a></li>
+        <li><a href="heraldry.html" class="nav-link" data-i18n="nav_heraldry">Araldica</a></li>
+        <li><a href="distribution.html" class="nav-link active" data-i18n="nav_distribution">Distribuzione</a></li>
+        <li><a href="emigration.html" class="nav-link" data-i18n="nav_emigration">Emigrazione</a></li>
+        <li><a href="genealogy-guide.html" class="nav-link" data-i18n="nav_guide">Guida</a></li>
+        <li><a href="notable-figures.html" class="nav-link" data-i18n="nav_notable">Personaggi</a></li>
+        <li><a href="collaborate.html" class="nav-link" data-i18n="nav_collaborate">Collabora</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="it"><img src="it.png" alt="IT"> IT</button>
+          <button class="lang-btn" data-lang="es"><img src="es.png" alt="ES"> ES</button>
+          <button class="lang-btn" data-lang="pt"><img src="br.png" alt="PT"> PT</button>
+          <button class="lang-btn" data-lang="en"><img src="us.png" alt="EN"> EN</button>
+          <button class="lang-btn" data-lang="fr"><img src="fr.png" alt="FR"> FR</button>
+        </div>
+        <button class="theme-toggle-btn" id="theme-toggle">🌙</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-alt" style="padding: 3rem 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-subtitle" data-i18n="nav_distribution">Distribuzione Cognome</span>
+        <h1 class="section-title" data-i18n="dist_title">Distribuzione Geografica del Cognome</h1>
+        <p class="section-desc" data-i18n="dist_subtitle">La presenza dei Martire in Italia e nel mondo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Maps Highlights Grid -->
+      <div class="grid-2" style="margin-bottom: 3.5rem; align-items: center;">
+        <div class="card" style="align-items: center; text-align: center;">
+          <img src="mappa-martire-italia.svg" alt="Mappa dei comuni italiani in cui è presente il cognome Martire" class="zoomable-img" data-src="mappa-martire-italia.svg" data-title="Mappa di Densità del Cognome Martire in Italia" style="max-width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);" data-i18n="dist_cap_italy">In Italia il cognome era presente in 254 comuni, soprattutto in Calabria, Campania, Puglia, Lazio, Lombardia e Piemonte. Ogni cerchio è un comune; dove sono fitti si sovrappongono. Ridisegnata dalla mappa di LABO (2000).</div>
+        </div>
+
+        <div class="card" style="align-items: center; text-align: center;">
+          <img src="mappa-martire-mondo.svg" alt="Mappa del mondo con i Paesi di emigrazione dei Martire" class="zoomable-img" data-src="mappa-martire-mondo.svg" data-title="Diffusione Globale del Cognome Martire" style="max-width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);" data-i18n="dist_cap_world">Dalla Calabria al mondo: in azzurro i principali Paesi della tabella qui sotto.</div>
+        </div>
+      </div>
+
+      <!-- Search & Interactive Filter Bar -->
+      <div class="filter-bar">
+        <div class="search-input-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="dist-search" placeholder="Cerca regione, comune o Paese..." data-i18n="dist_search_placeholder">
+        </div>
+
+        <div class="country-tabs">
+          <button class="tab-btn active" data-code="it" data-i18n="dis_x2">Regioni italiane</button>
+          <button class="tab-btn" data-code="cs" data-i18n="dis_x3">Provincia di Cosenza</button>
+          <button class="tab-btn" data-code="world" data-i18n="dis_x4">Estero</button>
+        </div>
+      </div>
+
+      <p class="table-note" data-i18n="dis_x5">Numeri dagli elenchi telefonici pubblici, raccolti intorno al 2008: 976 in Italia. Contano gli abbonati, non le persone, e servono a confrontare le zone.</p>
+
+      <!-- Data Table -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="dis_x6">Zona</th>
+              <th data-i18n="dis_x7">Abbonati di cognome Martire</th>
+            </tr>
+          </thead>
+          <tbody id="distribution-tbody">
+            <!-- Dynamically populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="image-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <img src="" alt="Modal Image" class="modal-img" id="modal-img">
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-title">MARTIRE</div>
+          <p data-i18n="footer_tagline">Archivio Storico, Araldico e Genealogico del Cognome Martire.</p>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_quick_links">Link Rapidi</div>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="etymology.html" data-i18n="nav_etymology">Etimologia</a></li>
+            <li><a href="heraldry.html" data-i18n="nav_heraldry">Araldica</a></li>
+            <li><a href="distribution.html" data-i18n="nav_distribution">Distribuzione</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_resources">Risorse Storiche</div>
+          <ul class="footer-links">
+            <li><a href="history-pedace.html" data-i18n="nav_history">Pedace e Storia</a></li>
+            <li><a href="emigration.html" data-i18n="nav_emigration">Emigrazione</a></li>
+            <li><a href="genealogy-guide.html" data-i18n="nav_guide">Guida</a></li>
+            <li><a href="notable-figures.html" data-i18n="nav_notable">Personaggi Storici</a></li>
+            <li><a href="collaborate.html" data-i18n="nav_collaborate">Collabora</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Lingue / Languages</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="setLanguage('it'); return false;"><img src="it.png" alt="IT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Italiano</a></li>
+            <li><a href="#" onclick="setLanguage('es'); return false;"><img src="es.png" alt="ES" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Espa&ntilde;ol</a></li>
+            <li><a href="#" onclick="setLanguage('pt'); return false;"><img src="br.png" alt="PT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Portugu&ecirc;s</a></li>
+            <li><a href="#" onclick="setLanguage('en'); return false;"><img src="us.png" alt="EN" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> English</a></li>
+            <li><a href="#" onclick="setLanguage('fr'); return false;"><img src="fr.png" alt="FR" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Fran&ccedil;ais</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Cognome Martire - Genealogy &amp; History Archive</div>
+        <div class="footer-disclaimer" data-i18n="footer_disclaimer">Questo sito web ha unicamente scopo informativo e culturale. Non ha alcuna natura commerciale, non persegue fini di lucro e non vende beni o servizi.</div>
+        <div data-i18n="footer_rights">Tutti i diritti riservati.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

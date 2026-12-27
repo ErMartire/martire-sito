@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabora e Contatti - Cognome Martire</title>
+  <meta name="description" content="Invia dati genealogici, foto d'epoca o richiedi informazioni sull'albero genealogico della famiglia Martire.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="stemma-800-600-jpg.jpg" alt="Martire Logo">
+        <span class="brand-title">MARTIRE</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="etymology.html" class="nav-link" data-i18n="nav_etymology">Etimologia</a></li>
+        <li><a href="history-pedace.html" class="nav-link" data-i18n="nav_history">Pedace &amp; Storia</a></li>
+        <li><a href="heraldry.html" class="nav-link" data-i18n="nav_heraldry">Araldica</a></li>
+        <li><a href="distribution.html" class="nav-link" data-i18n="nav_distribution">Distribuzione</a></li>
+        <li><a href="emigration.html" class="nav-link" data-i18n="nav_emigration">Emigrazione</a></li>
+        <li><a href="genealogy-guide.html" class="nav-link" data-i18n="nav_guide">Guida</a></li>
+        <li><a href="notable-figures.html" class="nav-link" data-i18n="nav_notable">Personaggi</a></li>
+        <li><a href="collaborate.html" class="nav-link active" data-i18n="nav_collaborate">Collabora</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="it"><img src="it.png" alt="IT"> IT</button>
+          <button class="lang-btn" data-lang="es"><img src="es.png" alt="ES"> ES</button>
+          <button class="lang-btn" data-lang="pt"><img src="br.png" alt="PT"> PT</button>
+          <button class="lang-btn" data-lang="en"><img src="us.png" alt="EN"> EN</button>
+          <button class="lang-btn" data-lang="fr"><img src="fr.png" alt="FR"> FR</button>
+        </div>
+        <button class="theme-toggle-btn" id="theme-toggle">🌙</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-alt" style="padding: 3rem 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-subtitle" data-i18n="nav_collaborate">Collabora e Contatti</span>
+        <h1 class="section-title" data-i18n="col_title">Collabora e Contatta l'Archivio</h1>
+        <p class="section-desc" data-i18n="col_subtitle">Invia dati genealogici, foto d'epoca o richiedi informazioni sull'albero genealogico</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+
+      <div class="card" style="padding: 2.5rem;">
+        <form id="collaborate-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="76014b5d-5532-466d-b256-a5e71b571d3b">
+          <input type="hidden" name="subject" value="[Cognome Martire] Nuovo contatto">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+
+          <div class="form-group">
+            <label class="form-label" for="form-name" data-i18n="col_form_name">Il tuo Nome e Cognome</label>
+            <input type="text" id="form-name" name="name" class="form-control" required placeholder="Es. Giuseppe Martire">
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label class="form-label" for="form-email" data-i18n="col_form_email">La tua Email</label>
+              <input type="email" id="form-email" name="email" class="form-control" required placeholder="nome@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-country" data-i18n="col_form_country">Paese di Residenza</label>
+              <input type="text" id="form-country" name="Paese" class="form-control" required placeholder="Es. Italia, Argentina, USA...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="form-topic" data-i18n="col_form_topic">Argomento</label>
+            <select id="form-topic" name="Argomento" class="form-control">
+              <option value="Albero Genealogico">Albero Genealogico / Family Tree</option>
+              <option value="Documento / Foto Storica">Documento o Foto Storica / Historical Document</option>
+              <option value="Richiesta Informazioni">Richiesta Informazioni / Inquiry</option>
+              <option value="Altro">Altro / Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="form-message" data-i18n="col_form_message">Messaggio o Dati Genealogici</label>
+            <textarea id="form-message" name="message" class="form-control" required placeholder="Scrivi qui i dettagli della tua famiglia o le informazioni che desideri condividere..."></textarea>
+          </div>
+
+          <p style="font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="col_form_privacy"><strong>Privacy:</strong> il messaggio arriva a info@martire.it tramite il servizio esterno Web3Forms, che può conservarne una copia fino a 3 anni; hCaptcha controlla lo spam. I dati servono solo a risponderti e alla ricerca genealogica. Non inviare dati di persone viventi senza il loro consenso. Per far correggere o cancellare i tuoi dati scrivi a info@martire.it.</p>
+
+          <div class="h-captcha" data-captcha="true" style="margin-bottom: 1.25rem;"></div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="btn-submit-form" data-i18n="col_btn_send_direct">
+              ✉️ Invia Messaggio
+            </button>
+            <button type="button" id="btn-copy-data" class="btn btn-secondary" data-i18n="col_btn_copy">
+              📋 Copia Dati negli Appunti
+            </button>
+          </div>
+        </form>
+
+        <div id="form-alert" style="display: none;"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="image-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <img src="" alt="Modal Image" class="modal-img" id="modal-img">
+      <div class="modal-caption" id="modal-caption"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-title">MARTIRE</div>
+          <p data-i18n="footer_tagline">Archivio Storico, Araldico e Genealogico del Cognome Martire.</p>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_quick_links">Link Rapidi</div>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="etymology.html" data-i18n="nav_etymology">Etimologia</a></li>
+            <li><a href="heraldry.html" data-i18n="nav_heraldry">Araldica</a></li>
+            <li><a href="distribution.html" data-i18n="nav_distribution">Distribuzione</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_resources">Risorse Storiche</div>
+          <ul class="footer-links">
+            <li><a href="history-pedace.html" data-i18n="nav_history">Pedace e Storia</a></li>
+            <li><a href="emigration.html" data-i18n="nav_emigration">Emigrazione</a></li>
+            <li><a href="genealogy-guide.html" data-i18n="nav_guide">Guida</a></li>
+            <li><a href="notable-figures.html" data-i18n="nav_notable">Personaggi Storici</a></li>
+            <li><a href="collaborate.html" data-i18n="nav_collaborate">Collabora</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Lingue / Languages</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="setLanguage('it'); return false;"><img src="it.png" alt="IT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Italiano</a></li>
+            <li><a href="#" onclick="setLanguage('es'); return false;"><img src="es.png" alt="ES" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Espa&ntilde;ol</a></li>
+            <li><a href="#" onclick="setLanguage('pt'); return false;"><img src="br.png" alt="PT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Portugu&ecirc;s</a></li>
+            <li><a href="#" onclick="setLanguage('en'); return false;"><img src="us.png" alt="EN" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> English</a></li>
+            <li><a href="#" onclick="setLanguage('fr'); return false;"><img src="fr.png" alt="FR" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Fran&ccedil;ais</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Cognome Martire - Genealogy &amp; History Archive</div>
+        <div class="footer-disclaimer" data-i18n="footer_disclaimer">Questo sito web ha unicamente scopo informativo e culturale. Non ha alcuna natura commerciale, non persegue fini di lucro e non vende beni o servizi.</div>
+        <div data-i18n="footer_rights">Tutti i diritti riservati.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
