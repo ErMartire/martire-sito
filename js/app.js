@@ -237,11 +237,26 @@ function initContactForm() {
     alertBox.textContent = t(key);
   }
 
+  // hCaptcha is contacted only once the visitor starts using the form
+  let captchaAsked = false;
+  function loadCaptcha() {
+    if (captchaAsked) return;
+    captchaAsked = true;
+    const script = document.createElement('script');
+    script.src = `https://js.hcaptcha.com/1/api.js?recaptchacompat=off&hl=${currentLang}`;
+    script.async = true;
+    document.body.appendChild(script);
+  }
+  form.addEventListener('focusin', loadCaptcha, { once: true });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!val('form-name') || !val('form-email') || !val('form-message')) return show('frm_required');
     const captcha = form.querySelector('textarea[name=h-captcha-response]');
-    if (captcha && !captcha.value) return show('frm_captcha');
+    if (!captcha || !captcha.value) {
+      loadCaptcha();
+      return show('frm_captcha');
+    }
 
     const data = new FormData(form);
     data.set('subject', `[Cognome Martire] ${val('form-topic')} - ${val('form-name')}`);
