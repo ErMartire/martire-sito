@@ -1028,7 +1028,7 @@ textarea.form-control {
 .nav-menu { gap: 0.1rem; }
 .nav-link { font-size: 0.9rem; padding: 0.45rem 0.6rem; white-space: nowrap; }
 .header-actions { flex-shrink: 0; }
-@media (max-width: 1400px) {
+@media (max-width: 1500px) {
   .nav-menu {
     position: absolute;
     top: 100%;
@@ -1091,3 +1091,13 @@ textarea.form-control {
 @media (max-width: 560px) { .lang-btn { padding: 4px 5px; font-size: 0.7rem; } }
 .heraldry-img-box:has(img[src^="stemma-"]) { height: 290px; padding: 1rem; }
 .heraldry-img-box img[src^="stemma-"] { height: 255px; }
+.person-role { font-size: 0.85rem; font-weight: 600; color: var(--accent-blue); margin-bottom: 0.75rem; }
+
+/* Guestbook */
+.site-header .container { max-width: 1440px; }
+.gb-consent { display: flex; gap: 0.6rem; align-items: flex-start; }
+.gb-consent input { margin-top: 0.3rem; flex-shrink: 0; }
+.gb-alert { margin-top: 1.25rem; padding: 0.9rem 1.1rem; border: 1px solid var(--accent-blue); border-radius: var(--radius-md); }
+.gb-list { display: grid; gap: 1rem; }
+.gb-entry p { white-space: pre-line; overflow-wrap: anywhere; margin-bottom: 0.75rem; }
+.gb-entry footer { font-size: 0.88rem; color: var(--text-muted); overflow-wrap: anywhere; }

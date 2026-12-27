@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guestbook - Cognome Martire</title>
+  <meta name="description" content="Il guestbook del sito sul cognome Martire: lascia una firma, un saluto o un ricordo di famiglia.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="stemma-800-600-jpg.jpg" alt="Martire Logo">
+        <span class="brand-title">MARTIRE</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="etymology.html" class="nav-link" data-i18n="nav_etymology">Etimologia</a></li>
+        <li><a href="history-pedace.html" class="nav-link" data-i18n="nav_history">Pedace &amp; Storia</a></li>
+        <li><a href="heraldry.html" class="nav-link" data-i18n="nav_heraldry">Araldica</a></li>
+        <li><a href="distribution.html" class="nav-link" data-i18n="nav_distribution">Distribuzione</a></li>
+        <li><a href="emigration.html" class="nav-link" data-i18n="nav_emigration">Emigrazione</a></li>
+        <li><a href="genealogy-guide.html" class="nav-link" data-i18n="nav_guide">Guida</a></li>
+        <li><a href="notable-figures.html" class="nav-link" data-i18n="nav_notable">Personaggi</a></li>
+        <li><a href="guestbook.html" class="nav-link active" data-i18n="nav_guestbook">Guestbook</a></li>
+        <li><a href="collaborate.html" class="nav-link" data-i18n="nav_collaborate">Collabora</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="it"><img src="it.png" alt="IT"> IT</button>
+          <button class="lang-btn" data-lang="es"><img src="es.png" alt="ES"> ES</button>
+          <button class="lang-btn" data-lang="pt"><img src="br.png" alt="PT"> PT</button>
+          <button class="lang-btn" data-lang="en"><img src="us.png" alt="EN"> EN</button>
+          <button class="lang-btn" data-lang="fr"><img src="fr.png" alt="FR"> FR</button>
+        </div>
+        <button class="theme-toggle-btn" id="theme-toggle">🌙</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section-alt" style="padding: 3rem 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-subtitle" data-i18n="nav_guestbook">Guestbook</span>
+        <h1 class="section-title" data-i18n="gb_title">Il Guestbook dei Martire</h1>
+        <p class="section-desc" data-i18n="gb_sub">Sei passato di qui? Lascia una firma, un saluto o un ricordo di famiglia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div class="card" style="padding: 2rem;">
+        <h2 class="card-title" data-i18n="gb_f_t">Firma il Guestbook</h2>
+        <form id="guestbook-form">
+          <input type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label class="form-label" for="gb-nome" data-i18n="gb_name">Nome (o come vuoi firmarti)</label>
+              <input type="text" id="gb-nome" name="nome" class="form-control" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gb-paese" data-i18n="gb_country">Paese (facoltativo)</label>
+              <input type="text" id="gb-paese" name="paese" class="form-control" maxlength="60" autocomplete="country-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gb-messaggio" data-i18n="gb_msg">La tua frase</label>
+            <textarea id="gb-messaggio" name="messaggio" class="form-control" maxlength="500" required></textarea>
+          </div>
+          <div class="gb-consent">
+            <input type="checkbox" id="gb-consenso" name="consenso" value="si" required>
+            <label for="gb-consenso" data-i18n="gb_consent">Accetto che nome, Paese e frase siano pubblicati su questa pagina.</label>
+          </div>
+          <p class="bar-note" style="margin: 1rem 0;" data-i18n="gb_priv"><strong>Privacy:</strong> le firme sono conservate in un foglio Google e compaiono solo dopo l'approvazione. Non scrivere indirizzi, telefoni o dati di altre persone viventi. Per far togliere la tua firma scrivi a info@martire.it.</p>
+          <button type="submit" class="btn btn-primary" data-i18n="gb_send">✍️ Firma</button>
+        </form>
+        <div id="gb-alert" role="status" class="gb-alert" hidden></div>
+      </div>
+
+      <h2 class="section-title" style="text-align: center; margin: 3.5rem 0 1.5rem;" data-i18n="gb_l_t">Le Firme</h2>
+      <p id="gb-status" style="text-align: center; color: var(--text-muted);" data-i18n="gb_load">Carico le firme…</p>
+      <div id="gb-list" class="gb-list"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-title">MARTIRE</div>
+          <p data-i18n="footer_tagline">Archivio Storico, Araldico e Genealogico del Cognome Martire.</p>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_quick_links">Link Rapidi</div>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="etymology.html" data-i18n="nav_etymology">Etimologia</a></li>
+            <li><a href="heraldry.html" data-i18n="nav_heraldry">Araldica</a></li>
+            <li><a href="distribution.html" data-i18n="nav_distribution">Distribuzione</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footer_resources">Risorse Storiche</div>
+          <ul class="footer-links">
+            <li><a href="history-pedace.html" data-i18n="nav_history">Pedace e Storia</a></li>
+            <li><a href="emigration.html" data-i18n="nav_emigration">Emigrazione</a></li>
+            <li><a href="genealogy-guide.html" data-i18n="nav_guide">Guida</a></li>
+            <li><a href="notable-figures.html" data-i18n="nav_notable">Personaggi Storici</a></li>
+            <li><a href="guestbook.html" data-i18n="nav_guestbook">Guestbook</a></li>
+            <li><a href="collaborate.html" data-i18n="nav_collaborate">Collabora</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Lingue / Languages</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="setLanguage('it'); return false;"><img src="it.png" alt="IT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Italiano</a></li>
+            <li><a href="#" onclick="setLanguage('es'); return false;"><img src="es.png" alt="ES" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Espa&ntilde;ol</a></li>
+            <li><a href="#" onclick="setLanguage('pt'); return false;"><img src="br.png" alt="PT" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Portugu&ecirc;s</a></li>
+            <li><a href="#" onclick="setLanguage('en'); return false;"><img src="us.png" alt="EN" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> English</a></li>
+            <li><a href="#" onclick="setLanguage('fr'); return false;"><img src="fr.png" alt="FR" style="width:16px; height:12px; vertical-align:middle; margin-right:4px;"> Fran&ccedil;ais</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Cognome Martire - Genealogy &amp; History Archive</div>
+        <div class="footer-disclaimer" data-i18n="footer_disclaimer">Questo sito web ha unicamente scopo informativo e culturale. Non ha alcuna natura commerciale, non persegue fini di lucro e non vende beni o servizi.</div>
+        <div data-i18n="footer_rights">Tutti i diritti riservati.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

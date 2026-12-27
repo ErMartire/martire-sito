@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLightbox();
   initDistributionTable();
   initContactForm();
+  initGuestbook();
 });
 
 /* --------------------------------------------------------------------------
@@ -265,4 +266,80 @@ function initContactForm() {
     const text = `A: info@martire.it\nOggetto: [Cognome Martire] ${val('form-topic')} - ${val('form-name')}\n\nNome e Cognome: ${val('form-name')}\nEmail: ${val('form-email')}\nPaese: ${val('form-country')}\n\n${val('form-message')}`;
     navigator.clipboard.writeText(text).then(() => show('frm_copied')).catch(err => console.error('Clipboard copy error:', err));
   });
+}
+
+/* --------------------------------------------------------------------------
+   7. Guestbook (Google Sheet + Apps Script, entries approved by hand)
+   -------------------------------------------------------------------------- */
+const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbzBTNNRzH4aT2go2xUmxUKIxycZKjdTQjpr7xj-zAurQrWliK54TPw11ApxDtk7xTtMvw/exec';
+
+function initGuestbook() {
+  const form = document.getElementById('guestbook-form');
+  if (!form) return;
+  const list = document.getElementById('gb-list');
+  const status = document.getElementById('gb-status');
+  const alertBox = document.getElementById('gb-alert');
+  const button = form.querySelector('button');
+  const t = key => translations[currentLang][key] || translations.it[key];
+  let entries = [];
+
+  function say(el, key) {
+    el.hidden = !key;
+    if (!key) return;
+    el.dataset.i18n = key;
+    el.textContent = t(key);
+  }
+
+  // textContent only: what visitors write is never read as HTML
+  function render() {
+    list.replaceChildren(...entries.map(f => {
+      const card = document.createElement('article');
+      card.className = 'card gb-entry';
+      const text = document.createElement('p');
+      text.textContent = f.messaggio;
+      const who = document.createElement('footer');
+      const name = document.createElement('strong');
+      name.textContent = f.nome;
+      const date = new Date(f.data).toLocaleDateString(currentLang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      who.append(name, ` · ${[f.paese, date].filter(Boolean).join(' · ')}`);
+      card.append(text, who);
+      return card;
+    }));
+  }
+
+  async function load() {
+    try {
+      if (!GUESTBOOK_URL) throw new Error('GUESTBOOK_URL missing');
+      const data = await (await fetch(GUESTBOOK_URL)).json();
+      if (!data.ok) throw new Error('guestbook');
+      entries = data.firme;
+      render();
+      say(status, entries.length ? '' : 'gb_none');
+    } catch (err) {
+      console.error('Guestbook:', err);
+      say(status, 'gb_err');
+    }
+  }
+
+  form.noValidate = true;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new URLSearchParams(new FormData(form));
+    if (!data.get('nome').trim() || !data.get('messaggio').trim() || !data.get('consenso')) return say(alertBox, 'gb_req');
+    data.set('lingua', currentLang);
+    button.disabled = true;
+    say(alertBox, 'frm_sending');
+    try {
+      const result = await (await fetch(GUESTBOOK_URL, { method: 'POST', body: data })).json();
+      if (result.ok) form.reset();
+      say(alertBox, result.ok ? 'gb_sent' : result.errore === 'link' ? 'gb_link' : result.errore === 'dati' ? 'gb_req' : 'gb_fail');
+    } catch (err) {
+      console.error('Guestbook:', err);
+      say(alertBox, 'gb_fail');
+    }
+    button.disabled = false;
+  });
+
+  document.addEventListener('languagechange-martire', render);
+  load();
 }
